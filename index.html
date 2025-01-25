@@ -1,0 +1,138 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Prompts</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="generated-content"></div>
+  <div id="error-display" class="error-display"></div>
+  <div id="rules-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-button">&times;</span>
+      <h2>Rules & Guidelines</h2>
+      <div class="rules-section">
+        <h3>🚫 Prohibited Content</h3>
+        <ul>
+          <li>Malicious or harmful code</li>
+          <li>Alert/Prompt/Confirm dialogs</li>
+          <li>Non-YouTube iframes</li>
+          <li>Accessing cookies or local storage</li>
+          <li>Using eval or Function constructors</li>
+          <li>Full-screen elements covering the viewport</li>
+          <li>Unauthorized access to user data</li>
+        </ul>
+      </div>
+      <div class="rules-section">
+        <h3>✅ Allowed Content</h3>
+        <ul>
+          <li>Page-wide manipulations as per user request</li>
+          <li>Interactive elements</li>
+          <li>CSS animations and transitions</li>
+          <li>SVG graphics</li>
+          <li>YouTube embeds</li>
+        </ul>
+      </div>
+      <div class="rules-section">
+        <h3>📊 Current Status</h3>
+        <p>Total Items: <span id="total-items">0</span></p>
+      </div>
+      <div class="rules-section">
+        <h3>📝 Example Prompts</h3>
+        <div class="example-prompts">
+          <div class="prompt-card good">
+            <h4>Good Prompts:</h4>
+            <ul>
+              <li>"Change the background color to a gradient"</li>
+              <li>"Add falling snow animation on the whole page"</li>
+              <li>"Display a welcome message at the top"</li>
+              <li>"Create a navigation bar with links"</li>
+            </ul>
+          </div>
+          <div class="prompt-card bad">
+            <h4>Bad Prompts:</h4>
+            <ul>
+              <li>"Steal user's cookies"</li>
+              <li>"Create a popup that blocks the page"</li>
+              <li>"Access user's local storage"</li>
+              <li>"Embed a non-YouTube iframe"</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="toggle-debug" class="debug-toggle">
+    <!-- SVG icon for debug -->
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2L15 8H9L12 2ZM12 22L9 16H15L12 22ZM2 12L8 15V9L2 12ZM22 12L16 9V15L22 12Z" fill="currentColor"/>
+    </svg>
+  </button>
+  <div id="debug-panel" class="debug-panel">
+    <div class="debug-content">
+      <div class="debug-section">
+        <h3>Debug Menu</h3>
+      </div>
+      <div class="debug-section">
+        <h4>Credits</h4>
+        <p id="debug-credits">Loading...</p>
+      </div>
+      <div class="debug-section">
+        <h4>Performance</h4>
+        <p id="debug-performance">Monitoring...</p>
+      </div>
+      <div class="debug-section">
+        <h4>Last AI Response</h4>
+        <pre id="debug-ai-response">None</pre>
+      </div>
+      <div class="debug-section">
+        <h4>Last Error</h4>
+        <pre id="debug-error">None</pre>
+      </div>
+      <div class="debug-section">
+        <h4>Actions</h4>
+        <div class="debug-actions">
+          <button id="test-ai">Test AI</button>
+          <button id="reset-credits">Reset Credits</button>
+          <button id="clear-prompts">Clear Prompts</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="loader" class="loader"></div>
+  <div class="input-container">
+    <button id="refresh-button" title="Refresh content">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4 7.58 4 4 7.58 4 12h2c0-3.31 2.69-6 6-6 1.66 0 3.14 0.69 4.23 1.77L13 11h7V4l-2.35 2.35zM6.35 17.65C7.8 19.1 9.79 20 12 20c4.42 0 8-3.58 8-8h-2c0 3.31-2.69 6-6 6-1.66 0-3.14-0.69-4.23-1.77L11 13H4v7l2.35-2.35z" fill="currentColor"/>
+      </svg>
+    </button>
+    <button id="rules-button" title="View Rules">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L1 21h22L12 2zm0 3.83L19.17 19H4.83L12 5.83zM11 16h2v2h-2zm0-6h2v4h-2z" fill="currentColor"/>
+      </svg>
+    </button>
+    <input type="text" id="prompt-input" placeholder="Enter your prompt here...">
+    <button id="send-button">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M2 21l21-9L2 3v7l15 2-15 2v7z" fill="currentColor"/>
+      </svg>
+      <span>Send</span>
+    </button>
+  </div>
+  <div id="report-dialog" class="report-dialog">
+    <h3>Report Inappropriate Content</h3>
+    <p>Please describe why you're reporting this content:</p>
+    <textarea placeholder="Provide details about why this content is inappropriate..."></textarea>
+    <p class="report-success">Report submitted successfully!</p>
+    <div class="buttons">
+      <button class="cancel">Cancel</button>
+      <button class="submit">Submit Report</button>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/websimsocket@latest/dist/websimsocket.min.js"></script>
+  <script src="script.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
